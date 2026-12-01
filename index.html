@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text to Speech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--primary:#15332F;--secondary:#176F61;--lightgreen:#EAF1E9;--bg:#FFFFFF;--inputbg:#FAFAF8;--border:#E7E9E6;--ptext:#19332F;--stext:#858C87;--playerbg:#15332F;--playerctrl:#37645C;}
+body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--ptext)}
+.container{max-width:1120px;margin:0 auto;padding:0 40px}
+header{padding:48px 0 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.tagline{font-size:11px;letter-spacing:2px;color:var(--stext);font-weight:600;margin-bottom:12px}
+h1{font-size:clamp(32px,4vw,44px);font-weight:700;line-height:1.1;margin-bottom:12px;color:var(--ptext)}
+.support{color:var(--stext);font-size:15px;max-width:420px;line-height:1.5}
+.wavebox{background:var(--lightgreen);border-radius:16px;padding:24px 32px;display:flex;align-items:center;min-height:120px}
+.wave{display:flex;align-items:center;gap:4px;height:60px}
+.wave span{display:block;width:3px;background:var(--secondary);border-radius:2px}
+.workspace{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;padding:24px 0 32px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}}
+.panel{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px}
+.panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.panelnum{font-size:12px;color:var(--stext);font-weight:600;letter-spacing:1px}
+.plaintext{font-size:12px;color:var(--stext)}
+textarea{width:100%;min-height:220px;background:var(--inputbg);border:1px solid var(--border);border-radius:12px;padding:16px;font-family:inherit;font-size:15px;line-height:1.6;resize:none;outline:none;color:var(--ptext)}
+textarea:focus{border-color:var(--secondary)}
+.placeholderhint{color:var(--stext);font-size:13px;margin-top:8px}
+.meta{display:flex;justify-content:space-between;color:var(--stext);font-size:13px;margin-top:10px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;color:var(--stext);margin-bottom:6px;font-weight:500}
+select{width:100%;padding:12px 14px;background:var(--inputbg);border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:15px;color:var(--ptext);outline:none;appearance:none}
+select:focus{border-color:var(--secondary)}
+button.gen{width:100%;padding:14px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s}
+button.gen:hover{background:var(--secondary)}
+button.gen:disabled{opacity:.6;cursor:not-allowed}
+.hint{color:var(--stext);font-size:12px;text-align:center;margin-top:10px}
+.playersection{padding:0 0 40px}
+.playercard{background:var(--playerbg);border-radius:16px;padding:24px 28px;color:#fff}
+.playerheader{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.playerheader .title{font-size:14px;font-weight:600}
+.playerheader .status{font-size:13px;color:#9bb3ae}
+.playrow{display:flex;align-items:center;gap:18px}
+.playbtn{width:48px;height:48px;border-radius:50%;border:none;background:var(--playerctrl);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px}
+.center{flex:1}
+.audiotitle{font-size:14px;margin-bottom:8px;color:#d6e3df}
+.progresswrap{display:flex;align-items:center;gap:12px}
+.progress{flex:1;height:6px;background:#2a4a45;border-radius:3px;overflow:hidden;cursor:pointer}
+.progressfill{height:100%;background:#fff;width:0%;transition:width .1s linear}
+.time{font-size:12px;color:#9bb3ae;min-width:36px}
+.volbtn{width:40px;height:40px;border-radius:50%;border:none;background:var(--playerctrl);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.emptymsg{text-align:center;color:#9bb3ae;font-size:14px;padding:12px 0}
+.downloadbtn{margin-top:14px;padding:10px 16px;background:var(--playerctrl);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.downloadbtn:disabled{opacity:.5;cursor:not-allowed}
+footer{padding:24px 40px;display:flex;align-items:center;justify-content:space-between;color:var(--stext);font-size:13px;border-top:1px solid var(--border)}
+@media(max-width:600px){.container{padding:0 20px}header{flex-direction:column;align-items:flex-start}.wavebox{width:100%}footer{flex-direction:column;gap:6px;text-align:center}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div>
+<div class="tagline">YOUR WORDS, A NEW VOICE</div>
+<h1>Bring your text to life.</h1>
+<p class="support">Turn your ideas into clear, natural-sounding audio in a few simple steps.</p>
+</div>
+<div class="wavebox"><div class="wave" id="wave"></div></div>
+</header>
+<div class="workspace">
+<div class="panel">
+<div class="panelhead"><span class="panelnum">01 ENTER YOUR TEXT</span><span class="plaintext">Plain text</span></div>
+<textarea id="text" placeholder="Type or paste your text here..." maxlength="600"></textarea>
+<div class="placeholderhint">A story, an idea, or a message. Give it a voice.</div>
+<div class="meta"><span id="count">0 / 600 characters</span><span id="statusText">Ready when you are</span></div>
+</div>
+<div class="panel">
+<div class="panelhead"><span class="panelnum">02 MAKE IT YOURS</span></div>
+<div class="field"><label>Choose language</label>
+<select id="lang">
+<option value="en-US">English (United States)</option>
+<option value="es-ES">Spanish</option>
+<option value="fr-FR">French</option>
+<option value="de-DE">German</option>
+<option value="it-IT">Italian</option>
+<option value="pt-BR">Portuguese</option>
+<option value="hi-IN">Hindi</option>
+<option value="ja-JP">Japanese</option>
+</select></div>
+<div class="field"><label>Choose voice</label>
+<select id="voice">
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select></div>
+<button class="gen" id="submit"><i class="fas fa-wave-square"></i> Generate speech</button>
+<p class="hint">Choose a voice, then generate your audio.</p>
+</div>
+</div>
+<div class="playersection">
+<div class="playercard">
+<div class="playerheader"><span class="title">Generated audio</span><span class="status" id="playerStatus">No audio yet</span></div>
+<div id="emptyMsg" class="emptymsg">Your audio will appear here</div>
+<div id="playerControls" style="display:none">
+<div class="playrow">
+<button class="playbtn" id="play"><i class="fas fa-play"></i></button>
+<div class="center">
+<div class="audiotitle" id="audioTitle">Generated audio</div>
+<div class="progresswrap">
+<span class="time" id="cur">0:00</span>
+<div class="progress" id="progress"><div class="progressfill" id="fill"></div></div>
+<span class="time" id="dur">0:00</span>
+</div>
+</div>
+<button class="volbtn" id="mute"><i class="fas fa-volume-up"></i></button>
+</div>
+<button class="downloadbtn" id="download" disabled><i class="fas fa-download"></i> Download audio</button>
+</div>
+</div>
+</div>
+</div>
+<footer><span>Made for listening. Designed for your words.</span><span>Text → Voice</span></footer>
+<audio id="audio" preload="auto"></audio>
+<script>
+const wave=document.getElementById('wave');
+for(let i=0;i<28;i++){const s=document.createElement('span');const h=8+Math.random()*44;s.style.height=h+'px';wave.appendChild(s);}
+const text=document.getElementById('text');
+const count=document.getElementById('count');
+const statusText=document.getElementById('statusText');
+const submit=document.getElementById('submit');
+const langSel=document.getElementById('lang');
+const voiceSel=document.getElementById('voice');
+const audio=document.getElementById('audio');
+const play=document.getElementById('play');
+const mute=document.getElementById('mute');
+const download=document.getElementById('download');
+const fill=document.getElementById('fill');
+const progress=document.getElementById('progress');
+const cur=document.getElementById('cur');
+const dur=document.getElementById('dur');
+const playerStatus=document.getElementById('playerStatus');
+const emptyMsg=document.getElementById('emptyMsg');
+const playerControls=document.getElementById('playerControls');
+const audioTitle=document.getElementById('audioTitle');
+let generating=false,muted=false,audioBlob=null;
+const voiceMap={Male:'Fenrir',Female:'Kore'};
+
+function fmt(t){if(!isFinite(t))return'0:00';const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
+
+text.addEventListener('input',()=>{if(text.value.length>600)text.value=text.value.slice(0,600);const n=text.value.length;count.textContent=n+' / 600 characters';statusText.textContent=n>0?'Ready for generation':'Ready when you are';});
+
+submit.addEventListener('click',async()=>{
+ if(generating)return;
+ const t=text.value.trim();
+ if(!t){statusText.textContent='Please enter text';return;}
+ generating=true;submit.disabled=true;submit.textContent='Generating...';
+ try{
+  const r=await fetch('/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,voice:voiceMap[voiceSel.value]})});
+  const j=await r.json();
+  if(!j.audio){throw new Error('No audio returned');}
+  const bytes=Uint8Array.from(atob(j.audio),c=>c.charCodeAt(0));
+  audioBlob=new Blob([bytes],{type:'audio/mpeg'});
+  const url=URL.createObjectURL(audioBlob);
+  audio.src=url;
+  audio.load();
+  emptyMsg.style.display='none';
+  playerControls.style.display='block';
+  playerStatus.textContent='Ready';
+  audioTitle.textContent=t.slice(0,40)+(t.length>40?'...':'');
+  download.disabled=false;
+ }catch(e){
+  playerStatus.textContent='Error generating audio';
+  console.error(e);
+ }finally{
+  generating=false;submit.disabled=false;submit.innerHTML='<i class="fas fa-wave-square"></i> Generate speech';
+ }
+});
+
+play.addEventListener('click',()=>{if(audio.paused){audio.play();play.innerHTML='<i class="fas fa-pause"></i>';}else{audio.pause();play.innerHTML='<i class="fas fa-play"></i>';}});
+mute.addEventListener('click',()=>{muted=!muted;audio.muted=muted;mute.innerHTML=muted?'<i class="fas fa-volume-mute"></i>':'<i class="fas fa-volume-up"></i>';});
+download.addEventListener('click',()=>{if(!audioBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(audioBlob);a.download='speech.mp3';a.click();});
+audio.addEventListener('timeupdate',()=>{cur.textContent=fmt(audio.currentTime);fill.style.width=(audio.currentTime/audio.duration*100||0)+'%';});
+audio.addEventListener('loadedmetadata',()=>{dur.textContent=fmt(audio.duration);});
+audio.addEventListener('ended',()=>{play.innerHTML='<i class="fas fa-play"></i>';fill.style.width='0%';cur.textContent='0:00';});
+audio.addEventListener('error',()=>{playerStatus.textContent='Audio playback error';});
+progress.addEventListener('click',e=>{const rect=progress.getBoundingClientRect();const pct=(e.clientX-rect.left)/rect.width;audio.currentTime=pct*audio.duration;});
+</script>
+</body>
+</html>
