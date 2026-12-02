@@ -11,16 +11,16 @@
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--primary:#4a0404;--secondary:#8b0000;--lightbg:#f9ecec;--bg:#FFFFFF;--inputbg:#FAFAF8;--border:#e8dede;--ptext:#19332F;--stext:#858C87;--playerbg:#4a0404;--playerctrl:#8b2f2f;}
+:root{--primary:#3b82f6;--secondary:#ec4899;--lightbg:#f0f7ff;--bg:#FFFFFF;--inputbg:#FAFAF8;--border:#e8dede;--ptext:#19332F;--stext:#858C87;--playerbg:linear-gradient(135deg,#3b82f6,#ec4899);--playerctrl:#ec4899;}
 body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--ptext)}
 .container{max-width:1400px;margin:0 auto;padding:0 24px}
 header{padding:40px 0 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .tagline{font-size:11px;letter-spacing:2px;color:var(--stext);font-weight:600;margin-bottom:12px}
 h1{font-size:clamp(32px,4vw,44px);font-weight:700;line-height:1.1;margin-bottom:12px;color:var(--ptext)}
 .support{color:var(--stext);font-size:15px;max-width:420px;line-height:1.5}
-.wavebox{background:var(--lightbg);border-radius:16px;padding:24px 32px;display:flex;align-items:center;min-height:120px}
+.wavebox{background:linear-gradient(135deg,#3b82f6,#ec4899);border-radius:16px;padding:24px 32px;display:flex;align-items:center;min-height:120px}
 .wave{display:flex;align-items:center;gap:4px;height:60px}
-.wave span{display:block;width:3px;background:var(--secondary);border-radius:2px}
+.wave span{display:block;width:3px;background:#fff;border-radius:2px}
 .workspace{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;padding:24px 0 32px}
 @media(max-width:1100px){.container{max-width:100%;padding:0 20px}}
 @media(max-width:900px){.workspace{grid-template-columns:1fr}}
@@ -37,7 +37,7 @@ textarea:focus{border-color:var(--secondary)}
 .field label{display:block;font-size:13px;color:var(--stext);margin-bottom:6px;font-weight:500}
 select{width:100%;padding:12px 14px;background:var(--inputbg);border:1px solid var(--border);border-radius:10px;font-family:inherit;font-size:15px;color:var(--ptext);outline:none;appearance:none}
 select:focus{border-color:var(--secondary)}
-button.gen{width:100%;padding:14px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .2s}
+button.gen{width:100%;padding:14px;background:var(--primary);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
 button.gen:hover{background:var(--secondary)}
 button.gen:disabled{opacity:.6;cursor:not-allowed}
 .hint{color:var(--stext);font-size:12px;text-align:center;margin-top:10px}
@@ -45,17 +45,17 @@ button.gen:disabled{opacity:.6;cursor:not-allowed}
 .playercard{background:var(--playerbg);border-radius:16px;padding:24px 28px;color:#fff}
 .playerheader{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .playerheader .title{font-size:14px;font-weight:600}
-.playerheader .status{font-size:13px;color:#c28a8a}
+.playerheader .status{font-size:13px;color:#bfdbfe}
 .playrow{display:flex;align-items:center;gap:18px}
 .playbtn{width:48px;height:48px;border-radius:50%;border:none;background:var(--playerctrl);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px}
 .center{flex:1}
-.audiotitle{font-size:14px;margin-bottom:8px;color:#e8dede}
+.audiotitle{font-size:14px;margin-bottom:8px;color:#e0e7ff}
 .progresswrap{display:flex;align-items:center;gap:12px}
-.progress{flex:1;height:6px;background:#5a1a1a;border-radius:3px;overflow:hidden;cursor:pointer}
+.progress{flex:1;height:6px;background:#bfdbfe;border-radius:3px;overflow:hidden;cursor:pointer}
 .progressfill{height:100%;background:#fff;width:0%;transition:width .1s linear}
-.time{font-size:12px;color:#c28a8a;min-width:36px}
+.time{font-size:12px;color:#bfdbfe;min-width:36px}
 .volbtn{width:40px;height:40px;border-radius:50%;border:none;background:var(--playerctrl);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.emptymsg{text-align:center;color:#c28a8a;font-size:14px;padding:12px 0}
+.emptymsg{text-align:center;color:#bfdbfe;font-size:14px;padding:12px 0}
 .downloadbtn{margin-top:14px;padding:10px 16px;background:var(--playerctrl);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:8px}
 .downloadbtn:disabled{opacity:.5;cursor:not-allowed}
 footer{padding:24px 24px;display:flex;align-items:center;justify-content:space-between;color:var(--stext);font-size:13px;border-top:1px solid var(--border)}
