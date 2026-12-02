@@ -145,7 +145,6 @@ const emptyMsg=document.getElementById('emptyMsg');
 const playerControls=document.getElementById('playerControls');
 const audioTitle=document.getElementById('audioTitle');
 let generating=false,muted=false,audioBlob=null;
-const voiceMap={Male:'Fenrir',Female:'Kore'};
 
 function fmt(t){if(!isFinite(t))return'0:00';const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
 
@@ -155,9 +154,10 @@ submit.addEventListener('click',async()=>{
  if(generating)return;
  const t=text.value.trim();
  if(!t){statusText.textContent='Please enter text';return;}
+ if(!voiceSel.value){statusText.textContent='Please select a voice';return;}
  generating=true;submit.disabled=true;submit.textContent='Generating...';
  try{
-  const r=await fetch('/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,voice:voiceMap[voiceSel.value]})});
+  const r=await fetch('/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,voice:voiceSel.value})});
   const j=await r.json();
   if(!j.audio){throw new Error('No audio returned');}
   const bytes=Uint8Array.from(atob(j.audio),c=>c.charCodeAt(0));
