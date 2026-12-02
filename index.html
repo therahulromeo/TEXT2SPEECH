@@ -114,6 +114,7 @@ footer{padding:24px 40px;display:flex;align-items:center;justify-content:space-b
 </div>
 </div>
 <button class="volbtn" id="mute"><i class="fas fa-volume-up"></i></button>
+<input type="range" id="volume" min="0" max="1" step="0.1" value="1" style="width:80px;accent-color:#fff;">
 </div>
 <button class="downloadbtn" id="download" disabled><i class="fas fa-download"></i> Download audio</button>
 </div>
@@ -134,6 +135,7 @@ const voiceSel=document.getElementById('voice');
 const audio=document.getElementById('audio');
 const play=document.getElementById('play');
 const mute=document.getElementById('mute');
+const volume=document.getElementById('volume');
 const download=document.getElementById('download');
 const fill=document.getElementById('fill');
 const progress=document.getElementById('progress');
@@ -179,6 +181,7 @@ submit.addEventListener('click',async()=>{
 
 play.addEventListener('click',()=>{if(audio.paused){audio.play();play.innerHTML='<i class="fas fa-pause"></i>';}else{audio.pause();play.innerHTML='<i class="fas fa-play"></i>';}});
 mute.addEventListener('click',()=>{muted=!muted;audio.muted=muted;mute.innerHTML=muted?'<i class="fas fa-volume-mute"></i>':'<i class="fas fa-volume-up"></i>';});
+volume.addEventListener('input',()=>{audio.volume=volume.value;muted=false;mute.innerHTML='<i class="fas fa-volume-up"></i>';});
 download.addEventListener('click',()=>{if(!audioBlob)return;const a=document.createElement('a');a.href=URL.createObjectURL(audioBlob);a.download='speech.mp3';a.click();});
 audio.addEventListener('timeupdate',()=>{cur.textContent=fmt(audio.currentTime);fill.style.width=(audio.currentTime/audio.duration*100||0)+'%';});
 audio.addEventListener('loadedmetadata',()=>{dur.textContent=fmt(audio.duration);});
