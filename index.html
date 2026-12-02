@@ -20,7 +20,8 @@ h1{font-size:clamp(32px,4vw,44px);font-weight:700;line-height:1.1;margin-bottom:
 .support{color:var(--stext);font-size:15px;max-width:420px;line-height:1.5}
 .wavebox{background:linear-gradient(135deg,#3b82f6,#ec4899);border-radius:16px;padding:24px 32px;display:flex;align-items:center;min-height:120px}
 .wave{display:flex;align-items:center;gap:4px;height:60px}
-.wave span{display:block;width:3px;background:#fff;border-radius:2px}
+.wave span{display:block;width:3px;background:#fff;border-radius:2px;animation:waveMove 1.2s ease-in-out infinite}
+@keyframes waveMove{0%,100%{transform:scaleY(0.4)}50%{transform:scaleY(1)}}
 .workspace{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;padding:24px 0 32px}
 @media(max-width:1100px){.container{max-width:100%;padding:0 20px}}
 @media(max-width:900px){.workspace{grid-template-columns:1fr}}
