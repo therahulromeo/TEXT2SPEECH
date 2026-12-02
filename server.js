@@ -5,10 +5,12 @@ const server=http.createServer(async(req,res)=>{
     let body='';req.on('data',d=>body+=d);req.on('end',async()=>{
       try{
         const {text,voice}=JSON.parse(body);
-        const voiceId = voice==='Female' ? '8ef4a238714b45718ce04243306c37b3' : '03397b56cd2e4879a4318368e5b658d0';
+        const voiceId = voice==='Female' ? '933563129e564b19a115bedd57b7406a' : null;
+        const bodyObj={text,format:'mp3'};
+        if(voiceId)bodyObj.reference_id=voiceId;
         const r=await fetch('https://api.fish.audio/v1/tts',{
           method:'POST',headers:{'Authorization':'Bearer '+API_KEY,'Content-Type':'application/json'},
-          body:JSON.stringify({text,format:'mp3'})
+          body:JSON.stringify(bodyObj)
         });
         const buf=Buffer.from(await r.arrayBuffer());
         res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({audio:buf.toString('base64')}));
