@@ -6,13 +6,13 @@ const server=http.createServer(async(req,res)=>{
       try{
         const {text,voice,lang}=JSON.parse(body);
         const voiceMap={
-          'en-US':{Male:null,Female:'933563129e564b19a115bedd57b7406a','Old man':'28dbb820ad434187bec6b14f7942e50a'},
-          'zh-CN':{Male:'28df7fe4d3ec45f692af03d0a372805b',Female:'02c739af51cf42b1ada35cc9ba1061f0','Old man':'28dbb820ad434187bec6b14f7942e50a'},
-          'hi-IN':{Male:'299fa68785894df38c816180f9472aa2',Female:'4d7609058bd34213b1378b29efbde1f1','Old man':'28dbb820ad434187bec6b14f7942e50a'},
-          'es-ES':{Male:'3f45a7fd7a614655a61eb7027b955783',Female:'bfed5c0810a347dbb62e8ccce7f59c48','Old man':'28dbb820ad434187bec6b14f7942e50a'},
-          'de-DE':{Male:'40f470ff12064bf1897215b41819147c',Female:'deb28100c45547c8871753ab1fdf9856','Old man':'28dbb820ad434187bec6b14f7942e50a'},
-          'it-IT':{Male:'0f24f95139fc42fead865b7a3527fde1',Female:'2f3f972e6cc844dbb9585425be11d385','Old man':'28dbb820ad434187bec6b14f7942e50a'},
-          'ta-IN':{Male:'c9cbdcd106524e16850e52b1bd3e89ad',Female:'001c2f131e894b9fbe1a1815d50edab7','Old man':'28dbb820ad434187bec6b14f7942e50a'},
+          'en-US':{Male:null,Female:'933563129e564b19a115bedd57b7406a'},
+          'zh-CN':{Male:'28df7fe4d3ec45f692af03d0a372805b',Female:'02c739af51cf42b1ada35cc9ba1061f0'},
+          'hi-IN':{Male:'299fa68785894df38c816180f9472aa2',Female:'4d7609058bd34213b1378b29efbde1f1'},
+          'es-ES':{Male:'3f45a7fd7a614655a61eb7027b955783',Female:'bfed5c0810a347dbb62e8ccce7f59c48'},
+          'de-DE':{Male:'40f470ff12064bf1897215b41819147c',Female:'deb28100c45547c8871753ab1fdf9856'},
+          'it-IT':{Male:'0f24f95139fc42fead865b7a3527fde1',Female:'2f3f972e6cc844dbb9585425be11d385'},
+          'ta-IN':{Male:'c9cbdcd106524e16850e52b1bd3e89ad',Female:'001c2f131e894b9fbe1a1815d50edab7'},
         };
         const voiceId = voiceMap[lang]?.[voice] ?? null;
         const bodyObj={text,format:'mp3'};
