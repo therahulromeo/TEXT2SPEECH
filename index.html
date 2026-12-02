@@ -82,13 +82,12 @@ footer{padding:24px 40px;display:flex;align-items:center;justify-content:space-b
 <div class="field"><label>Choose language</label>
 <select id="lang">
 <option value="en-US">English (United States)</option>
+<option value="zh-CN">Chinese (Simplified)</option>
+<option value="hi-IN">Hindi</option>
 <option value="es-ES">Spanish</option>
-<option value="fr-FR">French</option>
 <option value="de-DE">German</option>
 <option value="it-IT">Italian</option>
-<option value="pt-BR">Portuguese</option>
-<option value="hi-IN">Hindi</option>
-<option value="ja-JP">Japanese</option>
+<option value="ta-IN">Tamil</option>
 </select></div>
 <div class="field"><label>Choose voice</label>
 <select id="voice">
@@ -146,6 +145,15 @@ const emptyMsg=document.getElementById('emptyMsg');
 const playerControls=document.getElementById('playerControls');
 const audioTitle=document.getElementById('audioTitle');
 let generating=false,muted=false,audioBlob=null;
+const voiceMap={
+ 'en-US':{Male:null,Female:'933563129e564b19a115bedd57b7406a','Old man':'28dbb820ad434187bec6b14f7942e50a'},
+ 'zh-CN':{Male:'28df7fe4d3ec45f692af03d0a372805b',Female:'02c739af51cf42b1ada35cc9ba1061f0','Old man':'28dbb820ad434187bec6b14f7942e50a'},
+ 'hi-IN':{Male:'299fa68785894df38c816180f9472aa2',Female:'4d7609058bd34213b1378b29efbde1f1','Old man':'28dbb820ad434187bec6b14f7942e50a'},
+ 'es-ES':{Male:'3f45a7fd7a614655a61eb7027b955783',Female:'bfed5c0810a347dbb62e8ccce7f59c48','Old man':'28dbb820ad434187bec6b14f7942e50a'},
+ 'de-DE':{Male:'40f470ff12064bf1897215b41819147c',Female:'deb28100c45547c8871753ab1fdf9856','Old man':'28dbb820ad434187bec6b14f7942e50a'},
+ 'it-IT':{Male:'0f24f95139fc42fead865b7a3527fde1',Female:'2f3f972e6cc844dbb9585425be11d385','Old man':'28dbb820ad434187bec6b14f7942e50a'},
+ 'ta-IN':{Male:'c9cbdcd106524e16850e52b1bd3e89ad',Female:'001c2f131e894b9fbe1a1815d50edab7','Old man':'28dbb820ad434187bec6b14f7942e50a'},
+};
 
 function fmt(t){if(!isFinite(t))return'0:00';const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
 
@@ -158,7 +166,7 @@ submit.addEventListener('click',async()=>{
  if(!voiceSel.value){statusText.textContent='Please select a voice';return;}
  generating=true;submit.disabled=true;submit.textContent='Generating...';
  try{
-  const r=await fetch('/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,voice:voiceSel.value})});
+  const r=await fetch('/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,voice:voiceSel.value,lang:langSel.value})});
   const j=await r.json();
   if(!j.audio){throw new Error('No audio returned');}
   const bytes=Uint8Array.from(atob(j.audio),c=>c.charCodeAt(0));
