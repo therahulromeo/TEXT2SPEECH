@@ -13,8 +13,8 @@
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--primary:#15332F;--secondary:#176F61;--lightgreen:#EAF1E9;--bg:#FFFFFF;--inputbg:#FAFAF8;--border:#E7E9E6;--ptext:#19332F;--stext:#858C87;--playerbg:#15332F;--playerctrl:#37645C;}
 body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--ptext)}
-.container{max-width:1120px;margin:0 auto;padding:0 40px}
-header{padding:48px 0 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.container{max-width:1400px;margin:0 auto;padding:0 24px}
+header{padding:40px 0 20px;display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
 .tagline{font-size:11px;letter-spacing:2px;color:var(--stext);font-weight:600;margin-bottom:12px}
 h1{font-size:clamp(32px,4vw,44px);font-weight:700;line-height:1.1;margin-bottom:12px;color:var(--ptext)}
 .support{color:var(--stext);font-size:15px;max-width:420px;line-height:1.5}
@@ -22,7 +22,9 @@ h1{font-size:clamp(32px,4vw,44px);font-weight:700;line-height:1.1;margin-bottom:
 .wave{display:flex;align-items:center;gap:4px;height:60px}
 .wave span{display:block;width:3px;background:var(--secondary);border-radius:2px}
 .workspace{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;padding:24px 0 32px}
+@media(max-width:1100px){.container{max-width:100%;padding:0 20px}}
 @media(max-width:900px){.workspace{grid-template-columns:1fr}}
+@media(max-width:600px){.container{padding:0 16px}header{flex-direction:column;align-items:flex-start;gap:16px}.wavebox{width:100%}footer{flex-direction:column;gap:6px;text-align:center}}
 .panel{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:28px}
 .panelhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .panelnum{font-size:12px;color:var(--stext);font-weight:600;letter-spacing:1px}
@@ -56,8 +58,7 @@ button.gen:disabled{opacity:.6;cursor:not-allowed}
 .emptymsg{text-align:center;color:#9bb3ae;font-size:14px;padding:12px 0}
 .downloadbtn{margin-top:14px;padding:10px 16px;background:var(--playerctrl);color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;gap:8px}
 .downloadbtn:disabled{opacity:.5;cursor:not-allowed}
-footer{padding:24px 40px;display:flex;align-items:center;justify-content:space-between;color:var(--stext);font-size:13px;border-top:1px solid var(--border)}
-@media(max-width:600px){.container{padding:0 20px}header{flex-direction:column;align-items:flex-start}.wavebox{width:100%}footer{flex-direction:column;gap:6px;text-align:center}}
+footer{padding:24px 24px;display:flex;align-items:center;justify-content:space-between;color:var(--stext);font-size:13px;border-top:1px solid var(--border)}
 </style>
 </head>
 <body>
